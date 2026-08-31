@@ -132,6 +132,8 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{caption}
+\usepackage{float}
+\usepackage[section]{placeins}
 
 % 分章编号（如 图 2-1、表 2-1）
 \renewcommand{\thefigure}{\thechapter-\arabic{figure}}
@@ -214,7 +216,7 @@ This is the English abstract. It reflects the essence of the dissertation and su
 \section{观测方法}
 简述望远镜参数及观测环境。观测所采用的改良型折射望远镜结构及视场光路如图~\ref{fig:telescope} 所示。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.5\textwidth]{pic.png}
     \caption{改良型折射式天文望远镜光路结构示意图}
@@ -224,7 +226,7 @@ This is the English abstract. It reflects the essence of the dissertation and su
 \section{初步结论}
 通过对 1610 年 1 月份连续观测数据的整理，四颗主要伴星（伽利略卫星）的轨道周期与视距离如表~\ref{tab:satellites} 所示。
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
     \centering
     \caption{木星四颗主要伴星的观测参数与公转周期统计}
     \label{tab:satellites}
