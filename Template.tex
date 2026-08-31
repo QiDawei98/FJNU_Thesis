@@ -127,6 +127,28 @@
 \addbibresource{reference.bib}
 
 % ==============================================================================
+% 6. 图表与浮动体配置 (Figures, Tables & Captions)
+% ==============================================================================
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+
+% 分章编号（如 图 2-1、表 2-1）
+\renewcommand{\thefigure}{\thechapter-\arabic{figure}}
+\renewcommand{\thetable}{\thechapter-\arabic{table}}
+
+% 题注统一使用五号宋体居中，序号与题名用空格隔开
+\DeclareCaptionFont{wuhao}{\zihao{5}}
+\captionsetup{
+    font = {wuhao},
+    labelsep = space,
+    justification = centering,
+    singlelinecheck = true
+}
+\captionsetup[table]{position=top, belowskip=4pt, aboveskip=6pt}
+\captionsetup[figure]{position=bottom, aboveskip=6pt, belowskip=0pt}
+
+% ==============================================================================
 % 正文主区开始 (Main Document)
 % ==============================================================================
 \begin{document}
@@ -190,10 +212,36 @@ This is the English abstract. It reflects the essence of the dissertation and su
 本章主要记录1610年初使用改良型望远镜对木星及其伴星的观测数据。详细的推导与轨道周期拟合过程请参见后续附录。
 
 \section{观测方法}
-简述望远镜参数及观测环境。
+简述望远镜参数及观测环境。观测所采用的改良型折射望远镜结构及视场光路如图~\ref{fig:telescope} 所示。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{pic.png}
+    \caption{改良型折射式天文望远镜光路结构示意图}
+    \label{fig:telescope}
+\end{figure}
 
 \section{初步结论}
-列出四颗卫星的大致运动规律。
+通过对 1610 年 1 月份连续观测数据的整理，四颗主要伴星（伽利略卫星）的轨道周期与视距离如表~\ref{tab:satellites} 所示。
+
+\begin{table}[htbp]
+    \centering
+    \caption{木星四颗主要伴星的观测参数与公转周期统计}
+    \label{tab:satellites}
+    \zihao{5}
+    \begin{tabular}{cccc}
+        \toprule
+        伴星名称 & 视半径（木星半径 $R_J$） & 公转周期（日） & 视星等 \\
+        \midrule
+        木卫一 (Io)       & 5.9  & 1.77 & 5.0 \\
+        木卫二 (Europa)   & 9.4  & 3.55 & 5.3 \\
+        木卫三 (Ganymede) & 15.0 & 7.15 & 4.6 \\
+        木卫四 (Callisto) & 26.4 & 16.69 & 5.6 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+由表~\ref{tab:satellites} 数据可见，伴星轨道半径与其绕行周期呈现出高度规律的单调递增关系，直接证明了天体并非全部围绕地球旋转。
 
 
 % ------------------------------------------------------------------------------
