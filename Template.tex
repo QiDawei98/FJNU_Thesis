@@ -13,6 +13,7 @@
 ]{geometry}
 
 \usepackage{setspace}
+\emergencystretch=1.5em
 
 % ==============================================================================
 % 2. 字体配置核心区 (Font Configurations via fontspec)
@@ -87,6 +88,7 @@
 
 \usepackage{tocloft}
 \tocloftpagestyle{fancy}
+\setcounter{tocdepth}{1} % 控制目录深度：只显示到 section，不显示 subsection（如需显示到 subsection 请改为 2）
 % 目录大标题精细化排版
 \renewcommand{\cfttoctitlefont}{\hfill\zihao{-2}\songti\bfseries}
 \renewcommand{\cftaftertoctitle}{\hfill}
@@ -132,6 +134,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{caption}
+\usepackage{longtable}
 \usepackage{float}
 \usepackage[section]{placeins}
 
@@ -149,6 +152,44 @@
 }
 \captionsetup[table]{position=top, belowskip=4pt, aboveskip=6pt}
 \captionsetup[figure]{position=bottom, aboveskip=6pt, belowskip=0pt}
+
+% ==============================================================================
+% 7. 代码环境与超链接配置 (Code Listings & Hyperref)
+% ==============================================================================
+\usepackage{xcolor}
+\usepackage{listings}
+
+% 分章编号与中文题注设置（如：代码 1-1）
+\renewcommand{\lstlistingname}{代码}
+\AtBeginDocument{
+    \renewcommand{\thelstlisting}{\thechapter-\arabic{lstlisting}}
+}
+
+% 定义专用于 Python 的排版风格
+\lstdefinestyle{custompython}{
+    language=Python,
+    belowcaptionskip=1\baselineskip,
+    breaklines=true,                  % 超长行自动换行
+    frame=L,                          % 左侧单竖线
+    xleftmargin=\parindent,           % 左边距与段落首行缩进对齐
+    showstringspaces=false,           % 不显示字符串空格下划符号
+    keepspaces=true,                  % 严格保留代码缩进
+    columns=flexible,                 % 优化中英文字距
+    basicstyle=\zihao{5}\ttfamily,     % 代码字体为五号等宽字体
+    keywordstyle=\bfseries\color{green!40!black},  % 关键字高亮
+    commentstyle=\itshape\color{purple!40!black}, % 注释高亮（支持中文注释）
+    identifierstyle=\color{blue},                  % 标识符高亮
+    stringstyle=\color{orange!90!black},          % 字符串高亮
+    escapechar=@,                                 % @...@ 内允许插入 LaTeX 标记
+    morekeywords={as, True, False, None, self, yield, with}
+}
+
+% 启用默认样式
+\lstset{style=custompython}
+
+% 启用超链接并隐藏所有默认颜色与边框（建议放在导言区最后加载）
+% 若章/节标题含数学公式，请用 \texorpdfstring{公式}{纯文本} 以免 PDF 书签丢失字符
+\usepackage[hidelinks]{hyperref}
 
 % ==============================================================================
 % 正文主区开始 (Main Document)
@@ -244,6 +285,50 @@ This is the English abstract. It reflects the essence of the dissertation and su
 \end{table}
 
 由表~\ref{tab:satellites} 数据可见，伴星轨道半径与其绕行周期呈现出高度规律的单调递增关系，直接证明了天体并非全部围绕地球旋转。
+
+\section{长表格与代码环境示例（\texorpdfstring{$t^2$}{t2} 关系）}
+本节展示跨页长表格、Python 代码高亮与标题公式书签（\verb|\texorpdfstring|）的用法。长表格示例见表~\ref{tab:freefall_log}，当内容跨越分页时会自动重复表头与续表提示。
+
+\begin{longtable}{ccc}
+    \caption{自由落体斜面实验示例记录表（\texttt{longtable} 演示）}
+    \label{tab:freefall_log} \\
+    \toprule
+    实验序号 & 计时 $t$（s） & 位移 $s$（m） \\
+    \midrule
+    \endfirsthead
+
+    \multicolumn{3}{c}{\zihao{5} 表~\thetable\quad （续）} \\
+    \toprule
+    实验序号 & 计时 $t$（s） & 位移 $s$（m） \\
+    \midrule
+    \endhead
+
+    \midrule
+    \multicolumn{3}{r}{\zihao{5} 续下页} \\
+    \endfoot
+
+    \bottomrule
+    \endlastfoot
+
+    1 & 0.5 & 1.225 \\
+    2 & 1.0 & 4.900 \\
+    3 & 1.5 & 11.025 \\
+    4 & 2.0 & 19.600 \\
+\end{longtable}
+
+对应的 Python 数据处理脚本示例见代码~\ref{lst:freefall_demo}。
+
+\begin{lstlisting}[caption={根据自由落体记录估算重力加速度的示例脚本}, label={lst:freefall_demo}]
+def estimate_g(times, distances):
+    """根据 s = 0.5 * g * t^2 估算平均重力加速度（支持中文注释）"""
+    values = [2.0 * s / (t ** 2) for t, s in zip(times, distances)]
+    return sum(values) / len(values)
+
+if __name__ == "__main__":
+    t_list = [0.5, 1.0, 1.5, 2.0]
+    s_list = [1.225, 4.900, 11.025, 19.600]
+    print(f"Estimated g = {estimate_g(t_list, s_list):.3f} m/s^2")
+\end{lstlisting}
 
 
 % ------------------------------------------------------------------------------
